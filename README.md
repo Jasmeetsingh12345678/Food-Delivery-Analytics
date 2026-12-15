@@ -72,6 +72,26 @@ Outliers were identified for further investigation rather than automatically rem
 - Evaluate delivery zones and restaurant allocation.
 - Investigate unusual records before modifying or removing them.
 
+## Project Visualizations
+
+
+## Project Visualizations
+
+### 1. Customer Order Frequency
+![Customer Order Frequency](images/customer_order_frequency.png)
+
+### 2. Top 10 Customers by Spending
+![Top 10 Customers](images/top_10_customers.png)
+
+### 3. Restaurant Delivery Performance
+![Restaurant Delivery Performance](images/restaurant_performance.png)
+
+### 4. City-wise Delivery Performance
+![City-wise Delivery Performance](images/city_wise_delivery.png)
+
+### 5. Outlier Analysis
+![Outlier Analysis](images/restaurant_delay_percentage.png)
+
 ## Project Structure
 
 ```text
@@ -109,3 +129,13 @@ This project uses a synthetic dataset. The findings demonstrate analytical metho
 
 ## Skills Demonstrated
 Python | Pandas | NumPy | Data Cleaning | Exploratory Data Analysis | Statistical Analysis | Outlier Detection | Data Visualization | Business Insights
+
+## Conclusion
+
+This project demonstrates how Python-based data analytics can
+be used to evaluate food delivery operations, understand customer
+behaviour, identify operational patterns, and investigate unusual
+data points.
+
+The analysis highlights opportunities to improve delivery
+efficiency, customer retention, and operational decision-making.
