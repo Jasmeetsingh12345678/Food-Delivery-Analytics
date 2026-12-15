@@ -87,9 +87,9 @@ Outliers were identified for further investigation rather than automatically rem
 ![Restaurant Delivery Performance](images/restaurant_performance.png)
 
 ### 4. City-wise Delivery Performance
-![City-wise Delivery Performance](images/city_wise_delivery.png)
+![City-wise Delivery Performance](images/city_wise_delivery_delay.png)
 
-### 5. Outlier Analysis
+### 5. Restaurant Delay Rate Analysis
 ![Outlier Analysis](images/restaurant_delay_percentage.png)
 
 ## Project Structure
