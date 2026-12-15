@@ -34,6 +34,11 @@ def plot_customer_frequency(order_frequency_pct):
 
     sns.despine()
     plt.tight_layout()
+    plt.savefig(
+    "images/customer_order_frequency.png",
+    dpi=300,
+    bbox_inches="tight"
+    )
     plt.show()
 
 
@@ -42,7 +47,7 @@ def plot_top_customers(customer_analysis):
     # Select top 10 customers and arrange them in ascending order
     top_customers = customer_analysis.head(10).sort_values(
         by="total_spending",
-        ascending=True
+        ascending=False
     )
 
     sns.set_theme(style="whitegrid")
@@ -80,6 +85,11 @@ def plot_top_customers(customer_analysis):
 
     sns.despine()
     plt.tight_layout()
+    plt.savefig(
+    "images/top_10_customers.png",
+    dpi=300,
+    bbox_inches="tight"
+    )
     plt.show()
 
 
@@ -122,6 +132,11 @@ def plot_city_delay(city_delay_analysis):
     # Final formatting
     sns.despine()
     plt.tight_layout()
+    plt.savefig(
+        "images/city_wise_delivery_delay.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
     plt.show()
 
 
@@ -178,6 +193,11 @@ def plot_restaurant_performance(restaurant_analysis):
     # Final formatting
     sns.despine()
     plt.tight_layout()
+    plt.savefig(
+        "images/restaurant_performance.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
     plt.show()
 
     
@@ -229,6 +249,11 @@ def plot_restaurant_delay_percentage(restaurant_analysis):
     # Final formatting
     sns.despine()
     plt.tight_layout()
+    plt.savefig(
+        "images/restaurant_delay_percentage.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
     plt.show()
 
 

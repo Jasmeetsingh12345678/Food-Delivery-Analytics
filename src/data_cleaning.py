@@ -544,6 +544,36 @@ print(
     ).head(15)
 )
 
+# Outlier distribution by city
+city_outlier_analysis = (
+    order_value_outliers.groupby("city")
+    .agg(
+        outlier_orders=("order_id", "count"),
+        average_order_value=("order_value_inr", "mean"),
+        total_revenue=("order_value_inr", "sum")
+    )
+    .round(2)
+    .sort_values(by="outlier_orders", ascending=False)
+)
+
+print("\nOUTLIER ANALYSIS BY CITY")
+print(city_outlier_analysis)
+
+# Outlier distribution by restaurant
+
+restaurant_outlier_analysis = (
+    order_value_outliers.groupby("restaurant_name")
+    .agg(
+        outlier_orders=("order_id", "count"),
+        average_order_value=("order_value_inr", "mean"),
+        total_revenue=("order_value_inr", "sum")
+    )
+    .round(2)
+    .sort_values(by="outlier_orders", ascending=False)
+)
+
+print("\nOUTLIER ANALYSIS BY RESTAURANT")
+print(restaurant_outlier_analysis)
 
 # Investigate order value per item
 
@@ -1609,3 +1639,113 @@ outlier_summary["treatment_decision"] = "Investigate before modifying"
 
 print("\nOUTLIER SUMMARY REPORT")
 print(outlier_summary)
+
+# Calculate total orders per restaurant
+restaurant_total_orders = (
+    df_clean.groupby("restaurant_name")
+    .agg(total_orders=("order_id", "count"))
+)
+
+# Merge total orders with outlier analysis
+restaurant_outlier_analysis = restaurant_outlier_analysis.merge(
+    restaurant_total_orders,
+    on="restaurant_name"
+)
+
+# Calculate outlier percentage
+restaurant_outlier_analysis["outlier_percentage"] = (
+    restaurant_outlier_analysis["outlier_orders"]
+    / restaurant_outlier_analysis["total_orders"] * 100
+).round(2)
+
+# Sort by outlier percentage
+restaurant_outlier_analysis = restaurant_outlier_analysis.sort_values(
+    by="outlier_percentage",
+    ascending=False
+)
+
+print("\nRESTAURANT-WISE OUTLIER PERCENTAGE")
+print(restaurant_outlier_analysis)
+
+# Count only records with valid order values
+valid_order_data = df_clean[
+    df_clean["order_value_inr"].notna()
+]
+
+city_total_orders = (
+    valid_order_data.groupby("city")
+    .agg(total_orders=("order_id", "count"))
+)
+
+# Merge with city outlier analysis
+city_outlier_analysis = city_outlier_analysis.merge(
+    city_total_orders,
+    on="city"
+)
+
+# Calculate outlier percentage
+city_outlier_analysis["outlier_percentage"] = (
+    city_outlier_analysis["outlier_orders"]
+    / city_outlier_analysis["total_orders"] * 100
+).round(2)
+
+# Sort by percentage
+city_outlier_analysis = city_outlier_analysis.sort_values(
+    by="outlier_percentage",
+    ascending=False
+)
+
+print("\nCITY-WISE OUTLIER PERCENTAGE")
+print(city_outlier_analysis)
+
+
+print("\nTOP 15 HIGH-VALUE ORDERS — INVESTIGATION")
+
+top_15_outliers = (
+    order_value_outliers[
+        [
+            "order_id",
+            "restaurant_name",
+            "city",
+            "order_value_inr",
+            "quantity",
+            "value_per_item",
+            "order_status"
+        ]
+    ]
+    .sort_values(
+        by="order_value_inr",
+        ascending=False
+    )
+    .head(15)
+)
+
+print(top_15_outliers.to_string(index=False))
+
+
+normal_orders = df_clean[
+    ~df_clean["order_id"].isin(order_value_outliers["order_id"])
+]
+
+print("\nOUTLIER VS NORMAL ORDER COMPARISON")
+
+print("Outlier Orders:")
+print("Count:", len(order_value_outliers))
+print("Average Order Value:",
+      round(order_value_outliers["order_value_inr"].mean(), 2))
+print("Median Order Value:",
+      round(order_value_outliers["order_value_inr"].median(), 2))
+
+print("\nNormal Orders:")
+print("Count:", len(normal_orders))
+print("Average Order Value:",
+      round(normal_orders["order_value_inr"].mean(), 2))
+print("Median Order Value:",
+      round(normal_orders["order_value_inr"].median(), 2))
+
+print("\nOUTLIER DATAFRAME VERIFICATION")
+
+print("Total outlier records:", len(order_value_outliers))
+print("Top 15 records:", len(top_15_outliers))
+print("Total cleaned records:", len(df_clean))
+print("Normal orders:", len(normal_orders))

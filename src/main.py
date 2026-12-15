@@ -92,10 +92,10 @@ from data_cleaning import order_frequency_pct, customer_analysis, city_delay_ana
 from visualizations import plot_customer_frequency, plot_top_customers, plot_city_delay, plot_restaurant_performance, plot_restaurant_delay_percentage, plot_order_value_outliers, plot_restaurant_delivery_outliers, plot_city_delivery_outliers
 
 # Visualization 1
-#plot_customer_frequency(order_frequency_pct)
+# plot_customer_frequency(order_frequency_pct)
 
 # Visualization 2
-#plot_top_customers(customer_analysis)
+# plot_top_customers(customer_analysis)
 
 # Visialization 3
 #plot_city_delay(city_delay_analysis)
@@ -107,10 +107,10 @@ from visualizations import plot_customer_frequency, plot_top_customers, plot_cit
 # plot_restaurant_delay_percentage(restaurant_analysis)
 
 # order_value_outlier
-# plot_order_value_outliers(df_clean)
+plot_order_value_outliers(df_clean)
 
 # restaurant_delivery_outlier
 # plot_restaurant_delivery_outliers(restaurant_delivery_outliers)
 
 #City-wise delivery time outlier
-plot_city_delivery_outliers(city_wise_delivery_outlier)
+#plot_city_delivery_outliers(city_wise_delivery_outlier)
